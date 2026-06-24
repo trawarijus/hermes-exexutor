@@ -1,0 +1,42 @@
+{
+  "name": "pr-quality-checker",
+  "version": "0.1.0",
+  "description": "CLI tool that analyzes GitHub PRs for common quality issues",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "pr-check": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/ tests/",
+    "typecheck": "tsc --noEmit",
+    "prepare": "pnpm build"
+  },
+  "keywords": [
+    "github",
+    "pr",
+    "quality",
+    "cli"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/minimatch": "^6.0.0",
+    "@types/node": "^26.0.0",
+    "eslint": "^10.5.0",
+    "prettier": "^3.8.4",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  },
+  "dependencies": {
+    "@octokit/rest": "^22.0.1",
+    "commander": "^15.0.0",
+    "js-yaml": "^5.1.0",
+    "minimatch": "^10.2.5"
+  }
+}

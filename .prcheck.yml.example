@@ -1,0 +1,42 @@
+# PR Checks
+
+# Checks configuration
+strict: false
+max-diff-lines: 500
+coverage-threshold: 80
+
+# Unwanted files to flag
+unwanted-files:
+  - "**/.DS_Store"
+  - "**/node_modules/**"
+  - "**/.env"
+  - "**/.env.*"
+  - "**/*.log"
+  - "**/debug.log"
+  - "**/dist/**"  # generated files in PRs
+
+# Conventional commit types
+commit-types:
+  - feat
+  - fix
+  - chore
+  - docs
+  - style
+  - refactor
+  - perf
+  - test
+  - ci
+  - build
+
+# PR template pattern (regex)
+pr-template: "## (Summary|Description)\\n\\n## Changes?\\n\\n## Checklist"
+
+# Custom rules
+rules:
+  - name: "no-direct-main-pushes"
+    description: "PR should not target main directly"
+    check: "branch.base != 'main'"
+    severity: warning
+
+# If true, wait for CI to complete before analyzing
+wait-for-ci: false
